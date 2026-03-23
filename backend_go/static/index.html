@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Face Recognition SQL Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="background"></div>
+  <main class="layout">
+    <section class="hero panel">
+      <div>
+        <p class="eyebrow">Backend Go + SQL</p>
+        <h1>Centro de consultas, galeria e historial</h1>
+        <p class="hero-copy">
+          Ejecuta consultas SQL simples, revisa resultados al instante y navega por las imagenes detectadas desde una sola interfaz.
+        </p>
+      </div>
+      <div class="hero-note">
+        <span class="note-label">Sintaxis soportada hoy</span>
+        <code>SELECT columna FROM resultados</code>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel query-panel">
+        <div class="panel-header">
+          <h2>SQL Console</h2>
+          <span id="statusBadge" class="status idle">Listo</span>
+        </div>
+        <form id="queryForm">
+          <label for="queryInput">Consulta</label>
+          <textarea id="queryInput" name="query" rows="6" spellcheck="false">SELECT filename FROM resultados</textarea>
+          <p class="query-help">
+            Usa consultas del tipo <code>SELECT columna FROM resultados</code> o <code>SELECT * FROM resultados</code>.
+            Columnas validas: <code>filename</code>, <code>dominant_emotion</code>, <code>age</code>, <code>gender</code>, <code>race</code>.
+          </p>
+          <div class="quick-examples" aria-label="Consultas sugeridas">
+            <button type="button" class="ghost example-button" data-query="SELECT filename FROM resultados">Ver archivos</button>
+            <button type="button" class="ghost example-button" data-query="SELECT dominant_emotion FROM resultados">Ver emociones</button>
+            <button type="button" class="ghost example-button" data-query="SELECT * FROM resultados">Ver todo</button>
+          </div>
+          <div class="actions">
+            <button type="submit" id="submitButton">Ejecutar consulta</button>
+            <button type="button" id="clearImagesButton" class="secondary">Limpiar imagenes</button>
+          </div>
+        </form>
+        <div id="resultMeta" class="result-meta"></div>
+        <div id="results" class="results empty">Todavia no hay resultados para mostrar.</div>
+      </div>
+
+      <aside class="side-column">
+        <section class="panel history-panel">
+          <div class="panel-header">
+            <h2>Historial</h2>
+            <button type="button" id="refreshHistoryButton" class="ghost">Recargar</button>
+          </div>
+          <div id="historyList" class="history-list empty">No hay comandos registrados.</div>
+        </section>
+
+        <section class="panel gallery-panel">
+          <div class="panel-header">
+            <h2>Imagenes de la consulta</h2>
+            <span id="imageCount" class="count">0 coincidencias</span>
+          </div>
+          <div id="imageGrid" class="image-grid empty">Ejecuta una consulta que devuelva la columna filename para ver imagenes.</div>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
